@@ -11,7 +11,7 @@
 Summary:	Chemistry software file format converter
 Name:		openbabel
 Version:	3.1.1
-Release:	2
+Release:	3
 License:	GPLv2+
 Group:		Sciences/Chemistry
 Url:		https://openbabel.org
@@ -200,16 +200,6 @@ mkdir -p %{buildroot}%ruby_sitearchdir
 
 %make_install -C build 
 
-%if 0
-# Put Python bindings in the right place.
-# See http://sourceforge.net/p/openbabel/bugs/837/
-mkdir -p %{buildroot}%{python2_sitearch}
-mv  %{buildroot}%{_libdir}/_openbabel.so \
-    %{buildroot}%{_libdir}/openbabel.py* \
-    %{buildroot}%{_libdir}/pybel.py* \
-    %{buildroot}%{python2_sitearch}
-%endif
-
 %files
 %doc AUTHORS COPYING THANKS
 %doc doc/*.html doc/diox* doc/README*
@@ -240,7 +230,7 @@ mv  %{buildroot}%{_libdir}/_openbabel.so \
 
 %if %{with python}
 %files -n python-%{name}
-%{python2_sitearch}/*
+%{python_sitearch}/*
 %endif
 
 %if %{with ruby}
