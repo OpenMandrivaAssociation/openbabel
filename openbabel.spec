@@ -42,6 +42,8 @@ Patch11: openbabel-disable-tests-s390x.patch
 # Fix inconsistent whitespace
 Patch12: openbabel-taberror.patch
 Patch13: openbabel-3.1.1-bug2493.patch
+# wx 3.4 menu lists return a compatibility iterator, not wxwxMenuItemListNode.
+Patch14: openbabel-3.1.1-wx34-menu.patch
 
 BuildRequires:	cmake
 BuildRequires:	make
@@ -155,6 +157,7 @@ Ruby wrapper for the Open Babel library.
 %patch 10 -p1
 #patch12 -p1 -b .taberr
 %patch 13 -p1
+%patch 14 -p1
 
 # remove hardcoded g++
 sed -i 's!g++!%{__cxx}!g' scripts/perl/Makefile.PL
